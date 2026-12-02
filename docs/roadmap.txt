@@ -1,6 +1,3 @@
-Personal Website
-  - Update project descriptions
-  - Backup
 Github Page
   - Create
 LinkedIn
