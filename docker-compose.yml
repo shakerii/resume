@@ -53,7 +53,7 @@ services:
     entrypoint: ["/bin/sh", "/nginx-entrypoint.sh"]
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx-entrypoint.sh:/nginx-entrypoint.sh:ro
+      - ./scripts/nginx-entrypoint.sh:/nginx-entrypoint.sh:ro
       - ./data/certbot/data:/var/www/certbot
       - ./data/certbot/certs:/etc/letsencrypt
     networks:

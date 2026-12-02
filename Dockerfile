@@ -56,7 +56,7 @@ COPY --from=builder /app/package.json /app/prisma.config.ts ./
 COPY --from=builder /app/prisma/schema.prisma ./prisma/schema.prisma
 COPY --from=builder /app/prisma/migrations ./prisma/migrations
 COPY --from=builder /tmp/resume.db /app/seed.db
-COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+COPY scripts/docker-entrypoint.sh /app/docker-entrypoint.sh
 
 USER nextjs
 EXPOSE 3000

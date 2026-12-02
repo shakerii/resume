@@ -347,9 +347,11 @@ tRPC was chosen for type safety. The database listed as MySQL was in fact Postgr
 
 ---
 
-### Ping Enhancement - team lead (freelance)
+### Arena - side project (weekends)
 
-Game ping enhancement application with a router service, written in Golang with MongoDB, that checks policies for games before a connection is established. The policies cover game, voice, and chat.
+Public name is Arena. Weekend side project next to Farbonyan. The public page says the design and the priorities are mine, and the two developers write the code. Routing and the application are what currently run.
+
+Game routing application with a router service, written in Golang with MongoDB, that checks policies for games before a connection is established. The policies cover game, voice, and chat.
 
 The team was one backend developer and one frontend developer.
 
