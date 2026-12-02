@@ -19,7 +19,11 @@ declare module "@tiptap/core" {
 
 type BlockName = "paragraph" | "heading";
 
-function blockPositions(doc: CommandProps["state"]["doc"], from: number, to: number) {
+function blockPositions(
+  doc: CommandProps["state"]["doc"],
+  from: number,
+  to: number,
+) {
   const positions: Array<{ pos: number; attrs: Record<string, unknown> }> = [];
   doc.nodesBetween(from, to, (node, pos) => {
     if (node.type.name === "paragraph" || node.type.name === "heading") {
@@ -41,7 +45,8 @@ export const FontSize = Extension.create({
         attributes: {
           fontSize: {
             default: null,
-            parseHTML: (element) => element.style.fontSize.replace(/['"]+/g, "") || null,
+            parseHTML: (element) =>
+              element.style.fontSize.replace(/['"]+/g, "") || null,
             renderHTML: (attributes) => {
               if (!attributes.fontSize) return {};
               return { style: `font-size: ${attributes.fontSize}` };
@@ -60,7 +65,10 @@ export const FontSize = Extension.create({
       unsetFontSize:
         () =>
         ({ chain }) =>
-          chain().setMark("textStyle", { fontSize: null }).removeEmptyTextStyle().run(),
+          chain()
+            .setMark("textStyle", { fontSize: null })
+            .removeEmptyTextStyle()
+            .run(),
     };
   },
 });
@@ -89,11 +97,18 @@ export const LineHeight = Extension.create({
       setLineHeight:
         (lineHeight) =>
         ({ state, tr, dispatch }) => {
-          const targets = blockPositions(state.doc, state.selection.from, state.selection.to);
+          const targets = blockPositions(
+            state.doc,
+            state.selection.from,
+            state.selection.to,
+          );
           if (!targets.length) return false;
           if (dispatch) {
             for (const target of [...targets].reverse()) {
-              tr.setNodeMarkup(target.pos, undefined, { ...target.attrs, lineHeight });
+              tr.setNodeMarkup(target.pos, undefined, {
+                ...target.attrs,
+                lineHeight,
+              });
             }
             dispatch(tr);
           }
@@ -102,13 +117,18 @@ export const LineHeight = Extension.create({
       unsetLineHeight:
         () =>
         ({ state, tr, dispatch }) => {
-          const targets = blockPositions(state.doc, state.selection.from, state.selection.to).filter(
-            (target) => target.attrs.lineHeight,
-          );
+          const targets = blockPositions(
+            state.doc,
+            state.selection.from,
+            state.selection.to,
+          ).filter((target) => target.attrs.lineHeight);
           if (!targets.length) return false;
           if (dispatch) {
             for (const target of [...targets].reverse()) {
-              tr.setNodeMarkup(target.pos, undefined, { ...target.attrs, lineHeight: null });
+              tr.setNodeMarkup(target.pos, undefined, {
+                ...target.attrs,
+                lineHeight: null,
+              });
             }
             dispatch(tr);
           }
@@ -128,7 +148,8 @@ export const ParagraphIndent = Extension.create({
           indent: {
             default: 0,
             parseHTML: (element) => {
-              const raw = element.style.marginInlineStart || element.style.marginLeft;
+              const raw =
+                element.style.marginInlineStart || element.style.marginLeft;
               const value = Number.parseFloat(raw);
               if (!Number.isFinite(value) || value <= 0) return 0;
               return Math.min(8, Math.round(value / 24));
@@ -148,14 +169,19 @@ export const ParagraphIndent = Extension.create({
       increaseIndent:
         () =>
         ({ state, tr, dispatch }) => {
-          const targets = blockPositions(state.doc, state.selection.from, state.selection.to).filter(
-            (target) => (Number(target.attrs.indent) || 0) < 8,
-          );
+          const targets = blockPositions(
+            state.doc,
+            state.selection.from,
+            state.selection.to,
+          ).filter((target) => (Number(target.attrs.indent) || 0) < 8);
           if (!targets.length) return false;
           if (dispatch) {
             for (const target of [...targets].reverse()) {
               const indent = Number(target.attrs.indent) || 0;
-              tr.setNodeMarkup(target.pos, undefined, { ...target.attrs, indent: indent + 1 });
+              tr.setNodeMarkup(target.pos, undefined, {
+                ...target.attrs,
+                indent: indent + 1,
+              });
             }
             dispatch(tr);
           }
@@ -164,14 +190,19 @@ export const ParagraphIndent = Extension.create({
       decreaseIndent:
         () =>
         ({ state, tr, dispatch }) => {
-          const targets = blockPositions(state.doc, state.selection.from, state.selection.to).filter(
-            (target) => (Number(target.attrs.indent) || 0) > 0,
-          );
+          const targets = blockPositions(
+            state.doc,
+            state.selection.from,
+            state.selection.to,
+          ).filter((target) => (Number(target.attrs.indent) || 0) > 0);
           if (!targets.length) return false;
           if (dispatch) {
             for (const target of [...targets].reverse()) {
               const indent = Number(target.attrs.indent) || 0;
-              tr.setNodeMarkup(target.pos, undefined, { ...target.attrs, indent: indent - 1 });
+              tr.setNodeMarkup(target.pos, undefined, {
+                ...target.attrs,
+                indent: indent - 1,
+              });
             }
             dispatch(tr);
           }

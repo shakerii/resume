@@ -6,7 +6,13 @@ export function ContentChart({
   items: Array<{ label: string; value: number }>;
 }) {
   const max = Math.max(...items.map((item) => item.value), 1);
-  const colors = ["bg-chart-1", "bg-chart-2", "bg-chart-4", "bg-chart-5", "bg-primary"];
+  const colors = [
+    "bg-chart-1",
+    "bg-chart-2",
+    "bg-chart-4",
+    "bg-chart-5",
+    "bg-primary",
+  ];
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-semibold">{title}</h2>
@@ -20,7 +26,9 @@ export function ContentChart({
             <div className="h-2 overflow-hidden rounded-full bg-muted">
               <div
                 className={`h-full rounded-full ${colors[index % colors.length]}`}
-                style={{ width: `${Math.max(item.value === 0 ? 0 : 6, (item.value / max) * 100)}%` }}
+                style={{
+                  width: `${Math.max(item.value === 0 ? 0 : 6, (item.value / max) * 100)}%`,
+                }}
               />
             </div>
           </div>

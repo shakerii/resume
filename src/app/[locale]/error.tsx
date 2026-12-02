@@ -3,7 +3,12 @@
 import { useTranslations } from "next-intl";
 import { Button } from "~/components/ui/button";
 
-export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
+export default function ErrorPage({
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
   const t = useTranslations("errors");
   return (
     <main className="mx-auto max-w-xl px-6 py-16">

@@ -1,12 +1,22 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { useChangeLocale } from "~/hooks/change-locale";
 import { cn } from "~/utils/cn";
 import { locales, type Locale } from "~/utils/navigation";
 
-export function SwitchLocales({ variant = "classic" }: { variant?: "classic" | "future" }) {
+export function SwitchLocales({
+  variant = "classic",
+}: {
+  variant?: "classic" | "future";
+}) {
   const t = useTranslations("nav");
   const names = useTranslations("locales");
   const current = useLocale();
@@ -38,7 +48,9 @@ export function SwitchLocales({ variant = "classic" }: { variant?: "classic" | "
             key={locale}
             value={locale}
             data-analytics={`language-${locale}`}
-            className={future ? "focus:bg-cyan-400/15 focus:text-cyan-100" : undefined}
+            className={
+              future ? "focus:bg-cyan-400/15 focus:text-cyan-100" : undefined
+            }
           >
             {names(locale)}
           </SelectItem>

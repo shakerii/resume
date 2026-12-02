@@ -24,11 +24,18 @@ export function LocalizedFields({
       <legend className="text-sm font-medium">{label}</legend>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">{t("english")}</Label>
-          <Control value={value.en} onChange={(event) => onChange({ ...value, en: event.target.value })} />
+          <Label className="text-xs text-muted-foreground">
+            {t("english")}
+          </Label>
+          <Control
+            value={value.en}
+            onChange={(event) => onChange({ ...value, en: event.target.value })}
+          />
         </div>
         <div className="space-y-1">
-          <Label className="text-xs text-muted-foreground">{t("persian")}</Label>
+          <Label className="text-xs text-muted-foreground">
+            {t("persian")}
+          </Label>
           <Control
             dir="rtl"
             value={value.fa}

@@ -23,26 +23,32 @@ export const basicInfoRouter = router({
   single: publicProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
-      const row = await ctx.prisma.basicInfo.findUnique({ where: { id: input.id } });
+      const row = await ctx.prisma.basicInfo.findUnique({
+        where: { id: input.id },
+      });
       if (!row || (!row.active && !ctx.isAdmin)) {
         throw new TRPCError({ code: "NOT_FOUND" });
       }
       return row;
     }),
-  create: adminProcedure.input(createSchema).mutation(({ ctx, input }) =>
-    ctx.prisma.basicInfo.create({ data: input }),
-  ),
+  create: adminProcedure
+    .input(createSchema)
+    .mutation(({ ctx, input }) => ctx.prisma.basicInfo.create({ data: input })),
   update: adminProcedure.input(updateSchema).mutation(({ ctx, input }) => {
     const { id, ...data } = input;
     return ctx.prisma.basicInfo.update({ where: { id }, data });
   }),
   delete: adminProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(({ ctx, input }) => ctx.prisma.basicInfo.delete({ where: { id: input.id } })),
+    .mutation(({ ctx, input }) =>
+      ctx.prisma.basicInfo.delete({ where: { id: input.id } }),
+    ),
   toggle: adminProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      const current = await ctx.prisma.basicInfo.findUnique({ where: { id: input.id } });
+      const current = await ctx.prisma.basicInfo.findUnique({
+        where: { id: input.id },
+      });
       if (!current) throw new TRPCError({ code: "NOT_FOUND" });
       return ctx.prisma.basicInfo.update({
         where: { id: input.id },

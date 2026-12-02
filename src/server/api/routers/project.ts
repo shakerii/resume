@@ -96,11 +96,15 @@ export const projectRouter = router({
   }),
   delete: adminProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(({ ctx, input }) => ctx.prisma.project.delete({ where: { id: input.id } })),
+    .mutation(({ ctx, input }) =>
+      ctx.prisma.project.delete({ where: { id: input.id } }),
+    ),
   toggle: adminProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      const current = await ctx.prisma.project.findUnique({ where: { id: input.id } });
+      const current = await ctx.prisma.project.findUnique({
+        where: { id: input.id },
+      });
       if (!current) throw new TRPCError({ code: "NOT_FOUND" });
       return ctx.prisma.project.update({
         where: { id: input.id },

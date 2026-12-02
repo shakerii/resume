@@ -40,20 +40,26 @@ export const skillGroupRouter = router({
       }
       return row;
     }),
-  create: adminProcedure.input(createSchema).mutation(({ ctx, input }) =>
-    ctx.prisma.skillGroup.create({ data: input, include }),
-  ),
+  create: adminProcedure
+    .input(createSchema)
+    .mutation(({ ctx, input }) =>
+      ctx.prisma.skillGroup.create({ data: input, include }),
+    ),
   update: adminProcedure.input(updateSchema).mutation(({ ctx, input }) => {
     const { id, ...data } = input;
     return ctx.prisma.skillGroup.update({ where: { id }, data, include });
   }),
   delete: adminProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(({ ctx, input }) => ctx.prisma.skillGroup.delete({ where: { id: input.id } })),
+    .mutation(({ ctx, input }) =>
+      ctx.prisma.skillGroup.delete({ where: { id: input.id } }),
+    ),
   toggle: adminProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      const current = await ctx.prisma.skillGroup.findUnique({ where: { id: input.id } });
+      const current = await ctx.prisma.skillGroup.findUnique({
+        where: { id: input.id },
+      });
       if (!current) throw new TRPCError({ code: "NOT_FOUND" });
       return ctx.prisma.skillGroup.update({
         where: { id: input.id },

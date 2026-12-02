@@ -24,7 +24,8 @@ export function TrpcProvider({ children }: { children: React.ReactNode }) {
       links: [
         httpBatchLink({
           url: "/api/trpc",
-          fetch: (url, options) => fetch(url, { ...options, credentials: "include" }),
+          fetch: (url, options) =>
+            fetch(url, { ...options, credentials: "include" }),
         }),
       ],
     }),

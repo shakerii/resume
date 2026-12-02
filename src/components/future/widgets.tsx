@@ -56,9 +56,18 @@ export function TiltCard({
   );
 }
 
-export function GlitchText({ text, className }: { text: string; className?: string }) {
+export function GlitchText({
+  text,
+  className,
+}: {
+  text: string;
+  className?: string;
+}) {
   return (
-    <span className={cn("glitch relative inline-block", className)} data-text={text}>
+    <span
+      className={cn("glitch relative inline-block", className)}
+      data-text={text}
+    >
       {text}
     </span>
   );
@@ -93,7 +102,9 @@ export function Typewriter({
   return (
     <span className={className}>
       {text.slice(0, shown)}
-      <span className={cn("animate-pulse", shown >= text.length && "hidden")}>▌</span>
+      <span className={cn("animate-pulse", shown >= text.length && "hidden")}>
+        ▌
+      </span>
     </span>
   );
 }
@@ -125,7 +136,10 @@ export function SectionHeading({
   return (
     <h2 className="mb-5 flex items-center gap-3 font-mono text-sm uppercase tracking-[0.3em]">
       <span className={cn("opacity-70", accent)}>{index}</span>
-      <GlitchText text={title} className={cn("text-lg font-bold tracking-[0.2em]", accent)} />
+      <GlitchText
+        text={title}
+        className={cn("text-lg font-bold tracking-[0.2em]", accent)}
+      />
       <span className="h-px flex-1 bg-gradient-to-r from-cyan-400/60 to-transparent rtl:bg-gradient-to-l" />
     </h2>
   );

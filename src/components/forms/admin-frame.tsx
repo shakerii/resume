@@ -72,7 +72,9 @@ export function AdminFrame({ children }: { children: React.ReactNode }) {
                   autoComplete="current-password"
                 />
               </div>
-              {login.error ? <p className="text-sm text-destructive">{t("loginFailed")}</p> : null}
+              {login.error ? (
+                <p className="text-sm text-destructive">{t("loginFailed")}</p>
+              ) : null}
               <Button type="submit" disabled={login.isPending}>
                 {t("login")}
               </Button>
@@ -109,7 +111,12 @@ export function AdminFrame({ children }: { children: React.ReactNode }) {
           <Button type="button" variant="outline" size="sm" asChild>
             <Link href={`/${locale}`}>{nav("resume")}</Link>
           </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={() => logout.mutate()}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => logout.mutate()}
+          >
             {t("logout")}
           </Button>
         </div>

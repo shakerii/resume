@@ -47,7 +47,8 @@ function buildRig(): AudioRig {
   function playNote() {
     const oscillator = context.createOscillator();
     oscillator.type = "triangle";
-    oscillator.frequency.value = scale[Math.floor(Math.random() * scale.length)]! * 2;
+    oscillator.frequency.value =
+      scale[Math.floor(Math.random() * scale.length)]! * 2;
     const gain = context.createGain();
     const now = context.currentTime;
     gain.gain.setValueAtTime(0, now);

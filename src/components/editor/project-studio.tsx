@@ -55,14 +55,34 @@ export function ProjectStudio({
       </div>
       <div className="space-y-1">
         <Label htmlFor="project-slug">{t("slug")}</Label>
-        <Input id="project-slug" value={slug} onChange={(event) => setSlug(event.target.value)} />
+        <Input
+          id="project-slug"
+          value={slug}
+          onChange={(event) => setSlug(event.target.value)}
+        />
       </div>
-      <LocalizedFields label={t("titleField")} value={title} onChange={setTitle} />
-      <LocalizedRichText label={t("excerpt")} value={excerpt} onChange={setExcerpt} compact />
+      <LocalizedFields
+        label={t("titleField")}
+        value={title}
+        onChange={setTitle}
+      />
+      <LocalizedRichText
+        label={t("excerpt")}
+        value={excerpt}
+        onChange={setExcerpt}
+        compact
+      />
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-medium">{t("technologies")}</h2>
-          <Button type="button" size="sm" variant="outline" onClick={() => setTechnologies((current) => [...current, emptyText()])}>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              setTechnologies((current) => [...current, emptyText()])
+            }
+          >
             {t("addTechnology")}
           </Button>
         </div>
@@ -72,14 +92,22 @@ export function ProjectStudio({
               label={`${t("name")} ${index + 1}`}
               value={technology}
               onChange={(next) =>
-                setTechnologies((current) => current.map((item, itemIndex) => (itemIndex === index ? next : item)))
+                setTechnologies((current) =>
+                  current.map((item, itemIndex) =>
+                    itemIndex === index ? next : item,
+                  ),
+                )
               }
             />
             <Button
               type="button"
               size="sm"
               variant="ghost"
-              onClick={() => setTechnologies((current) => current.filter((_, itemIndex) => itemIndex !== index))}
+              onClick={() =>
+                setTechnologies((current) =>
+                  current.filter((_, itemIndex) => itemIndex !== index),
+                )
+              }
             >
               {t("delete")}
             </Button>
@@ -87,10 +115,17 @@ export function ProjectStudio({
         ))}
       </div>
       <div className="flex items-center gap-3">
-        <Switch checked={active} onCheckedChange={setActive} id="project-active" />
+        <Switch
+          checked={active}
+          onCheckedChange={setActive}
+          id="project-active"
+        />
         <Label htmlFor="project-active">{t("active")}</Label>
       </div>
-      <Tabs value={draftLocale} onValueChange={(value) => setDraftLocale(value as Locale)}>
+      <Tabs
+        value={draftLocale}
+        onValueChange={(value) => setDraftLocale(value as Locale)}
+      >
         <TabsList>
           <TabsTrigger value="en">{t("english")}</TabsTrigger>
           <TabsTrigger value="fa">{t("persian")}</TabsTrigger>
@@ -101,12 +136,16 @@ export function ProjectStudio({
         <RichTextEditor
           dir={draftLocale === "fa" ? "rtl" : "ltr"}
           value={content[draftLocale]}
-          onChange={(html) => setContent((current) => ({ ...current, [draftLocale]: html }))}
+          onChange={(html) =>
+            setContent((current) => ({ ...current, [draftLocale]: html }))
+          }
         />
       </div>
       <article className="prose rounded-md border bg-background p-4">
         <h1>{localize(title, draftLocale)}</h1>
-        <div dangerouslySetInnerHTML={{ __html: localize(excerpt, draftLocale) }} />
+        <div
+          dangerouslySetInnerHTML={{ __html: localize(excerpt, draftLocale) }}
+        />
         <p>
           <strong>{resume("tech")}: </strong>
           {technologies.map((item, index) => (
@@ -117,8 +156,12 @@ export function ProjectStudio({
         </p>
         <div dangerouslySetInnerHTML={{ __html: content[draftLocale] || "" }} />
       </article>
-      {update.error ? <p className="text-sm text-destructive">{update.error.message}</p> : null}
-      {saved ? <p className="text-sm text-muted-foreground">{t("saved")}</p> : null}
+      {update.error ? (
+        <p className="text-sm text-destructive">{update.error.message}</p>
+      ) : null}
+      {saved ? (
+        <p className="text-sm text-muted-foreground">{t("saved")}</p>
+      ) : null}
       <Button
         type="button"
         disabled={update.isPending}
@@ -131,7 +174,10 @@ export function ProjectStudio({
             excerpt,
             content,
             active,
-            technologies: technologies.map((name, sortOrder) => ({ name, sortOrder })),
+            technologies: technologies.map((name, sortOrder) => ({
+              name,
+              sortOrder,
+            })),
           });
         }}
       >

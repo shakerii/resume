@@ -7,7 +7,13 @@ import { LocalizedFields } from "~/components/forms/localized-fields";
 import { LocalizedRichText } from "~/components/forms/localized-rich-text";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "~/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { api, browserQuery } from "~/trpc/react";
@@ -68,17 +74,34 @@ export function ProjectManager() {
         {items.map((project, index) => (
           <Card key={project.id}>
             <CardHeader className="p-4">
-              <CardTitle className="text-base">{localize(project.title, locale)}</CardTitle>
-              <p className="text-sm text-muted-foreground">{plainText(localize(project.excerpt, locale))}</p>
+              <CardTitle className="text-base">
+                {localize(project.title, locale)}
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                {plainText(localize(project.excerpt, locale))}
+              </p>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2 p-4 pt-0">
               <Button type="button" size="sm" asChild>
-                <Link href={`/${locale}/projects/${project.slug}`}>{t("editPage")}</Link>
+                <Link href={`/${locale}/projects/${project.slug}`}>
+                  {t("editPage")}
+                </Link>
               </Button>
-              <Button type="button" size="sm" variant="outline" onClick={() => toggle.mutate({ id: project.id })}>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => toggle.mutate({ id: project.id })}
+              >
                 {project.active ? t("deactivate") : t("activate")}
               </Button>
-              <Button type="button" size="sm" variant="outline" disabled={index === 0} onClick={() => move(index, -1)}>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={index === 0}
+                onClick={() => move(index, -1)}
+              >
                 {t("up")}
               </Button>
               <Button
@@ -90,7 +113,12 @@ export function ProjectManager() {
               >
                 {t("down")}
               </Button>
-              <Button type="button" size="sm" variant="destructive" onClick={() => remove.mutate({ id: project.id })}>
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
+                onClick={() => remove.mutate({ id: project.id })}
+              >
                 {t("delete")}
               </Button>
             </CardContent>
@@ -106,10 +134,23 @@ export function ProjectManager() {
           <div className="space-y-4">
             <div className="space-y-1">
               <Label htmlFor="slug">{t("slug")}</Label>
-              <Input id="slug" value={slug} onChange={(event) => setSlug(event.target.value)} />
+              <Input
+                id="slug"
+                value={slug}
+                onChange={(event) => setSlug(event.target.value)}
+              />
             </div>
-            <LocalizedFields label={t("titleField")} value={title} onChange={setTitle} />
-            <LocalizedRichText label={t("excerpt")} value={excerpt} onChange={setExcerpt} compact />
+            <LocalizedFields
+              label={t("titleField")}
+              value={title}
+              onChange={setTitle}
+            />
+            <LocalizedRichText
+              label={t("excerpt")}
+              value={excerpt}
+              onChange={setExcerpt}
+              compact
+            />
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
             <Button
               type="button"

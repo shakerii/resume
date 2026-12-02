@@ -5,12 +5,29 @@ import { useLocale, useTranslations } from "next-intl";
 import { LocalizedFields } from "~/components/forms/localized-fields";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "~/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { api, browserQuery } from "~/trpc/react";
-import { asLocalized, emptyText, localize, type LocalizedText } from "~/utils/localized";
+import {
+  asLocalized,
+  emptyText,
+  localize,
+  type LocalizedText,
+} from "~/utils/localized";
 import type { Locale } from "~/utils/navigation";
 
 type GroupDraft = {
@@ -77,7 +94,11 @@ export function SkillManager() {
   const [error, setError] = useState<string | null>(null);
 
   const items = (groups.data ?? []) as unknown as GroupItem[];
-  const pending = createGroup.isPending || updateGroup.isPending || createSkill.isPending || updateSkill.isPending;
+  const pending =
+    createGroup.isPending ||
+    updateGroup.isPending ||
+    createSkill.isPending ||
+    updateSkill.isPending;
 
   function startCreateGroup() {
     setGroupDraft({ id: null, name: emptyText() });
@@ -140,16 +161,22 @@ export function SkillManager() {
     setError(null);
     try {
       if (skillDraft.id) {
-        const targetGroup = items.find((group) => group.id === skillDraft.groupId);
+        const targetGroup = items.find(
+          (group) => group.id === skillDraft.groupId,
+        );
         await updateSkill.mutateAsync({
           id: skillDraft.id,
           name: skillDraft.name,
           groupId: skillDraft.groupId,
           rating: skillDraft.rating,
-          ...(skillDraft.groupId !== skillDraft.originalGroupId ? { sortOrder: targetGroup?.skills.length ?? 0 } : {}),
+          ...(skillDraft.groupId !== skillDraft.originalGroupId
+            ? { sortOrder: targetGroup?.skills.length ?? 0 }
+            : {}),
         });
       } else {
-        const targetGroup = items.find((group) => group.id === skillDraft.groupId);
+        const targetGroup = items.find(
+          (group) => group.id === skillDraft.groupId,
+        );
         await createSkill.mutateAsync({
           name: skillDraft.name,
           groupId: skillDraft.groupId,
@@ -199,23 +226,41 @@ export function SkillManager() {
           <Button type="button" variant="outline" onClick={startCreateGroup}>
             {t("newGroup")}
           </Button>
-          <Button type="button" onClick={() => startCreateSkill()} disabled={items.length === 0}>
+          <Button
+            type="button"
+            onClick={() => startCreateSkill()}
+            disabled={items.length === 0}
+          >
             {t("newSkill")}
           </Button>
         </div>
       </div>
 
-      {items.length === 0 ? <p className="text-sm text-muted-foreground">{t("empty")}</p> : null}
+      {items.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("empty")}</p>
+      ) : null}
       <div className="space-y-3">
         {items.map((group, groupIndex) => (
           <Card key={group.id}>
             <CardHeader className="flex-row items-center justify-between space-y-0 p-4">
-              <CardTitle className="text-base">{localize(group.name, locale)}</CardTitle>
+              <CardTitle className="text-base">
+                {localize(group.name, locale)}
+              </CardTitle>
               <div className="flex flex-wrap gap-2">
-                <Button type="button" size="sm" variant="outline" onClick={() => startCreateSkill(group.id)}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => startCreateSkill(group.id)}
+                >
                   {t("newSkill")}
                 </Button>
-                <Button type="button" size="sm" variant="outline" onClick={() => startEditGroup(group)}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => startEditGroup(group)}
+                >
                   {t("rename")}
                 </Button>
                 <Button
@@ -316,14 +361,18 @@ export function SkillManager() {
       <Dialog open={groupOpen} onOpenChange={setGroupOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{groupDraft.id ? t("rename") : t("newGroup")}</DialogTitle>
+            <DialogTitle>
+              {groupDraft.id ? t("rename") : t("newGroup")}
+            </DialogTitle>
             <DialogDescription>{t("skills")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <LocalizedFields
               label={t("group")}
               value={groupDraft.name}
-              onChange={(name) => setGroupDraft((current) => ({ ...current, name }))}
+              onChange={(name) =>
+                setGroupDraft((current) => ({ ...current, name }))
+              }
             />
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
             <Button type="button" onClick={saveGroup} disabled={pending}>
@@ -336,7 +385,9 @@ export function SkillManager() {
       <Dialog open={skillOpen} onOpenChange={setSkillOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{skillDraft.id ? t("edit") : t("newSkill")}</DialogTitle>
+            <DialogTitle>
+              {skillDraft.id ? t("edit") : t("newSkill")}
+            </DialogTitle>
             <DialogDescription>{t("skills")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -344,7 +395,9 @@ export function SkillManager() {
               <Label htmlFor="skill-group">{t("group")}</Label>
               <Select
                 value={skillDraft.groupId || undefined}
-                onValueChange={(groupId) => setSkillDraft((current) => ({ ...current, groupId }))}
+                onValueChange={(groupId) =>
+                  setSkillDraft((current) => ({ ...current, groupId }))
+                }
               >
                 <SelectTrigger id="skill-group">
                   <SelectValue placeholder={t("chooseGroup")} />
@@ -361,7 +414,9 @@ export function SkillManager() {
             <LocalizedFields
               label={t("name")}
               value={skillDraft.name}
-              onChange={(name) => setSkillDraft((current) => ({ ...current, name }))}
+              onChange={(name) =>
+                setSkillDraft((current) => ({ ...current, name }))
+              }
             />
             <div className="space-y-1">
               <Label htmlFor="skill-rating">{t("rating")}</Label>
@@ -374,13 +429,20 @@ export function SkillManager() {
                 onChange={(event) =>
                   setSkillDraft((current) => ({
                     ...current,
-                    rating: Math.min(10, Math.max(0, Number(event.target.value))),
+                    rating: Math.min(
+                      10,
+                      Math.max(0, Number(event.target.value)),
+                    ),
                   }))
                 }
               />
             </div>
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <Button type="button" onClick={saveSkill} disabled={pending || !skillDraft.groupId}>
+            <Button
+              type="button"
+              onClick={saveSkill}
+              disabled={pending || !skillDraft.groupId}
+            >
               {pending ? t("saving") : t("save")}
             </Button>
           </div>

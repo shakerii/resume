@@ -75,7 +75,9 @@ export function Starfield() {
       frame = window.requestAnimationFrame(tick);
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!reduceMotion) {
       frame = window.requestAnimationFrame(tick);
     }

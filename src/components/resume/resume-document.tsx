@@ -1,6 +1,13 @@
 "use client";
 
-import { Document, Font, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import {
+  Document,
+  Font,
+  Page,
+  StyleSheet,
+  Text,
+  View,
+} from "@react-pdf/renderer";
 import type { ResumeData } from "~/components/resume/types";
 import { plainText } from "~/utils/html";
 
@@ -48,7 +55,9 @@ export function ResumeDocument({
         <Text style={styles.title}>{data.name}</Text>
         <Text style={styles.subtitle}>{data.title}</Text>
         <Text>
-          {[linkLabel(data.website), data.email, data.phone, data.location].filter(Boolean).join(" · ")}
+          {[linkLabel(data.website), data.email, data.phone, data.location]
+            .filter(Boolean)
+            .join(" · ")}
         </Text>
         <Text style={styles.section}>{data.summary}</Text>
         <View style={styles.section}>
@@ -57,7 +66,9 @@ export function ResumeDocument({
             <Text key={item.id} style={styles.item}>
               {item.company} - {item.role}
               {item.period ? ` (${item.period})` : ""}
-              {plainText(item.description) ? ` ${plainText(item.description)}` : ""}
+              {plainText(item.description)
+                ? ` ${plainText(item.description)}`
+                : ""}
             </Text>
           ))}
         </View>
@@ -66,8 +77,12 @@ export function ResumeDocument({
           {data.projects.map((project) => (
             <Text key={project.id} style={styles.item}>
               {project.title}
-              {plainText(project.excerpt) ? ` - ${plainText(project.excerpt)}` : ""}
-              {project.technologies.length ? ` (${labels.tech}: ${project.technologies.join(", ")})` : ""}
+              {plainText(project.excerpt)
+                ? ` - ${plainText(project.excerpt)}`
+                : ""}
+              {project.technologies.length
+                ? ` (${labels.tech}: ${project.technologies.join(", ")})`
+                : ""}
             </Text>
           ))}
         </View>
@@ -77,7 +92,9 @@ export function ResumeDocument({
             <Text key={item.id}>
               {item.degree}
               {item.institution ? `, ${item.institution}` : ""}
-              {plainText(item.description) ? ` ${plainText(item.description)}` : ""}
+              {plainText(item.description)
+                ? ` ${plainText(item.description)}`
+                : ""}
             </Text>
           ))}
         </View>
@@ -85,14 +102,21 @@ export function ResumeDocument({
           <Text style={styles.heading}>{labels.skills}</Text>
           {data.skillGroups.map((group) => (
             <Text key={group.id}>
-              {group.name}: {group.skills.map((skill) => `${skill.name} (${skill.rating}/10)`).join(", ")}
+              {group.name}:{" "}
+              {group.skills
+                .map((skill) => `${skill.name} (${skill.rating}/10)`)
+                .join(", ")}
             </Text>
           ))}
         </View>
         <View style={styles.section}>
           <Text style={styles.heading}>{labels.languages}</Text>
           <Text>
-            {data.languages.map((item) => (item.level ? `${item.name} (${item.level})` : item.name)).join(", ")}
+            {data.languages
+              .map((item) =>
+                item.level ? `${item.name} (${item.level})` : item.name,
+              )
+              .join(", ")}
           </Text>
         </View>
       </Page>

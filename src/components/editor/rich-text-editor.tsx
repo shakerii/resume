@@ -50,12 +50,27 @@ import {
   Undo2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { FontSize, LineHeight, ParagraphIndent } from "~/components/editor/extensions";
+import {
+  FontSize,
+  LineHeight,
+  ParagraphIndent,
+} from "~/components/editor/extensions";
 import { Button } from "~/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "~/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/select";
 import { cn } from "~/utils/cn";
 
 const fonts = [
@@ -63,15 +78,42 @@ const fonts = [
   { labelKey: "fontInter", value: "var(--font-inter), sans-serif" },
   { labelKey: "fontVazir", value: "var(--font-vazir), sans-serif" },
   { labelKey: "fontArial", value: "Arial, Helvetica, sans-serif" },
-  { labelKey: "fontTimes", value: "\"Times New Roman\", Times, serif" },
+  { labelKey: "fontTimes", value: '"Times New Roman", Times, serif' },
   { labelKey: "fontSerif", value: "Georgia, serif" },
   { labelKey: "fontMono", value: "ui-monospace, monospace" },
 ] as const;
 
-const fontSizes = ["10px", "11px", "12px", "14px", "16px", "18px", "20px", "24px", "28px", "32px", "36px"];
+const fontSizes = [
+  "10px",
+  "11px",
+  "12px",
+  "14px",
+  "16px",
+  "18px",
+  "20px",
+  "24px",
+  "28px",
+  "32px",
+  "36px",
+];
 
-const textColors = ["#111827", "#1d4ed8", "#b91c1c", "#15803d", "#a16207", "#7c3aed", "#0f766e"];
-const highlightColors = ["#fef08a", "#bbf7d0", "#bfdbfe", "#fecaca", "#fbcfe8", "#e5e7eb"];
+const textColors = [
+  "#111827",
+  "#1d4ed8",
+  "#b91c1c",
+  "#15803d",
+  "#a16207",
+  "#7c3aed",
+  "#0f766e",
+];
+const highlightColors = [
+  "#fef08a",
+  "#bbf7d0",
+  "#bfdbfe",
+  "#fecaca",
+  "#fbcfe8",
+  "#e5e7eb",
+];
 
 const lineHeights = [
   { labelKey: "lineDefault", value: "" },
@@ -117,7 +159,9 @@ function IconButton({
 }
 
 function RibbonDivider() {
-  return <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />;
+  return (
+    <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
+  );
 }
 
 function activeStyle(editor: Editor) {
@@ -187,7 +231,11 @@ function ColorMenu({
 
   return (
     <div className="relative" ref={root}>
-      <IconButton label={label} active={open} onClick={() => setOpen((current) => !current)}>
+      <IconButton
+        label={label}
+        active={open}
+        onClick={() => setOpen((current) => !current)}
+      >
         {children}
       </IconButton>
       {open ? (
@@ -314,7 +362,14 @@ export function RichTextEditor({
   }, [editor, value]);
 
   if (!editor) {
-    return <div className={cn("word-editor rounded-md border bg-muted/40", compact ? "min-h-40" : "min-h-72")} />;
+    return (
+      <div
+        className={cn(
+          "word-editor rounded-md border bg-muted/40",
+          compact ? "min-h-40" : "min-h-72",
+        )}
+      />
+    );
   }
 
   const text = editor.getText();
@@ -322,12 +377,20 @@ export function RichTextEditor({
   const fontFamily = String(editor.getAttributes("textStyle").fontFamily ?? "");
   const fontSize = String(editor.getAttributes("textStyle").fontSize ?? "");
   const lineHeight = String(
-    editor.getAttributes("paragraph").lineHeight || editor.getAttributes("heading").lineHeight || "",
+    editor.getAttributes("paragraph").lineHeight ||
+      editor.getAttributes("heading").lineHeight ||
+      "",
   );
 
   function applyLink() {
     if (!linkUrl.trim()) editor?.chain().focus().unsetLink().run();
-    else editor?.chain().focus().extendMarkRange("link").setLink({ href: linkUrl.trim() }).run();
+    else
+      editor
+        ?.chain()
+        .focus()
+        .extendMarkRange("link")
+        .setLink({ href: linkUrl.trim() })
+        .run();
     setLinkOpen(false);
   }
 
@@ -350,18 +413,35 @@ export function RichTextEditor({
   }
 
   return (
-    <div className="word-editor overflow-hidden rounded-md border bg-muted/40 shadow-sm" data-compact={compact ? "" : undefined}>
+    <div
+      className="word-editor overflow-hidden rounded-md border bg-muted/40 shadow-sm"
+      data-compact={compact ? "" : undefined}
+    >
       <div className="space-y-1 border-b bg-background px-2 py-2">
         <div className="flex flex-wrap items-center gap-0.5">
-          <IconButton label={t("undo")} disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()}>
+          <IconButton
+            label={t("undo")}
+            disabled={!editor.can().undo()}
+            onClick={() => editor.chain().focus().undo().run()}
+          >
             <Undo2 className="h-4 w-4" />
           </IconButton>
-          <IconButton label={t("redo")} disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()}>
+          <IconButton
+            label={t("redo")}
+            disabled={!editor.can().redo()}
+            onClick={() => editor.chain().focus().redo().run()}
+          >
             <Redo2 className="h-4 w-4" />
           </IconButton>
           <RibbonDivider />
-          <Select value={activeStyle(editor)} onValueChange={(style) => applyStyle(editor, style)}>
-            <SelectTrigger aria-label={t("style")} className="h-8 w-32 px-2 text-xs">
+          <Select
+            value={activeStyle(editor)}
+            onValueChange={(style) => applyStyle(editor, style)}
+          >
+            <SelectTrigger
+              aria-label={t("style")}
+              className="h-8 w-32 px-2 text-xs"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -374,11 +454,15 @@ export function RichTextEditor({
           <Select
             value={fontFamily || "default"}
             onValueChange={(family) => {
-              if (family === "default") editor.chain().focus().unsetFontFamily().run();
+              if (family === "default")
+                editor.chain().focus().unsetFontFamily().run();
               else editor.chain().focus().setFontFamily(family).run();
             }}
           >
-            <SelectTrigger aria-label={t("font")} className="h-8 w-36 px-2 text-xs">
+            <SelectTrigger
+              aria-label={t("font")}
+              className="h-8 w-36 px-2 text-xs"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -392,11 +476,15 @@ export function RichTextEditor({
           <Select
             value={fontSize || "default"}
             onValueChange={(size) => {
-              if (size === "default") editor.chain().focus().unsetFontSize().run();
+              if (size === "default")
+                editor.chain().focus().unsetFontSize().run();
               else editor.chain().focus().setFontSize(size).run();
             }}
           >
-            <SelectTrigger aria-label={t("fontSize")} className="h-8 w-20 px-2 text-xs">
+            <SelectTrigger
+              aria-label={t("fontSize")}
+              className="h-8 w-20 px-2 text-xs"
+            >
               <SelectValue placeholder={t("fontSize")} />
             </SelectTrigger>
             <SelectContent>
@@ -409,10 +497,18 @@ export function RichTextEditor({
             </SelectContent>
           </Select>
           <RibbonDivider />
-          <IconButton label={t("bold")} active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
+          <IconButton
+            label={t("bold")}
+            active={editor.isActive("bold")}
+            onClick={() => editor.chain().focus().toggleBold().run()}
+          >
             <Bold className="h-4 w-4" />
           </IconButton>
-          <IconButton label={t("italic")} active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
+          <IconButton
+            label={t("italic")}
+            active={editor.isActive("italic")}
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+          >
             <Italic className="h-4 w-4" />
           </IconButton>
           <IconButton
@@ -422,7 +518,11 @@ export function RichTextEditor({
           >
             <UnderlineIcon className="h-4 w-4" />
           </IconButton>
-          <IconButton label={t("strike")} active={editor.isActive("strike")} onClick={() => editor.chain().focus().toggleStrike().run()}>
+          <IconButton
+            label={t("strike")}
+            active={editor.isActive("strike")}
+            onClick={() => editor.chain().focus().toggleStrike().run()}
+          >
             <Strikethrough className="h-4 w-4" />
           </IconButton>
           <IconButton
@@ -450,14 +550,24 @@ export function RichTextEditor({
           <ColorMenu
             label={t("highlight")}
             swatches={highlightColors}
-            onPick={(color) => editor.chain().focus().setHighlight({ color }).run()}
+            onPick={(color) =>
+              editor.chain().focus().setHighlight({ color }).run()
+            }
             onClear={() => editor.chain().focus().unsetHighlight().run()}
           >
             <Highlighter className="h-4 w-4" />
           </ColorMenu>
           <IconButton
             label={t("clear")}
-            onClick={() => editor.chain().focus().unsetAllMarks().unsetFontSize().clearNodes().run()}
+            onClick={() =>
+              editor
+                .chain()
+                .focus()
+                .unsetAllMarks()
+                .unsetFontSize()
+                .clearNodes()
+                .run()
+            }
           >
             <RemoveFormatting className="h-4 w-4" />
           </IconButton>
@@ -514,19 +624,31 @@ export function RichTextEditor({
             <ListChecks className="h-4 w-4" />
           </IconButton>
           <IconButton label={t("outdent")} onClick={() => outdent(editor)}>
-            {direction === "rtl" ? <IndentIncrease className="h-4 w-4" /> : <IndentDecrease className="h-4 w-4" />}
+            {direction === "rtl" ? (
+              <IndentIncrease className="h-4 w-4" />
+            ) : (
+              <IndentDecrease className="h-4 w-4" />
+            )}
           </IconButton>
           <IconButton label={t("indent")} onClick={() => indent(editor)}>
-            {direction === "rtl" ? <IndentDecrease className="h-4 w-4" /> : <IndentIncrease className="h-4 w-4" />}
+            {direction === "rtl" ? (
+              <IndentDecrease className="h-4 w-4" />
+            ) : (
+              <IndentIncrease className="h-4 w-4" />
+            )}
           </IconButton>
           <Select
             value={lineHeight || "default"}
             onValueChange={(next) => {
-              if (next === "default") editor.chain().focus().unsetLineHeight().run();
+              if (next === "default")
+                editor.chain().focus().unsetLineHeight().run();
               else editor.chain().focus().setLineHeight(next).run();
             }}
           >
-            <SelectTrigger aria-label={t("lineHeight")} className="h-8 w-28 px-2 text-xs">
+            <SelectTrigger
+              aria-label={t("lineHeight")}
+              className="h-8 w-28 px-2 text-xs"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -545,7 +667,11 @@ export function RichTextEditor({
           >
             <TextQuote className="h-4 w-4" />
           </IconButton>
-          <IconButton label={t("code")} active={editor.isActive("code")} onClick={() => editor.chain().focus().toggleCode().run()}>
+          <IconButton
+            label={t("code")}
+            active={editor.isActive("code")}
+            onClick={() => editor.chain().focus().toggleCode().run()}
+          >
             <Code className="h-4 w-4" />
           </IconButton>
           <IconButton
@@ -568,13 +694,22 @@ export function RichTextEditor({
           <IconButton label={t("image")} onClick={() => setImageOpen(true)}>
             <ImageIcon className="h-4 w-4" />
           </IconButton>
-          <IconButton label={t("rule")} onClick={() => editor.chain().focus().setHorizontalRule().run()}>
+          <IconButton
+            label={t("rule")}
+            onClick={() => editor.chain().focus().setHorizontalRule().run()}
+          >
             <Minus className="h-4 w-4" />
           </IconButton>
           <IconButton
             label={t("table")}
             active={editor.isActive("table")}
-            onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+            onClick={() =>
+              editor
+                .chain()
+                .focus()
+                .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+                .run()
+            }
           >
             <TableIcon className="h-4 w-4" />
           </IconButton>
@@ -600,26 +735,66 @@ export function RichTextEditor({
         </div>
         {editor.isActive("table") ? (
           <div className="flex flex-wrap items-center gap-1 border-t pt-1">
-            <Button type="button" size="sm" variant="outline" onMouseDown={keepSelection} onClick={() => editor.chain().focus().addRowAfter().run()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onMouseDown={keepSelection}
+              onClick={() => editor.chain().focus().addRowAfter().run()}
+            >
               {t("addRow")}
             </Button>
-            <Button type="button" size="sm" variant="outline" onMouseDown={keepSelection} onClick={() => editor.chain().focus().addColumnAfter().run()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onMouseDown={keepSelection}
+              onClick={() => editor.chain().focus().addColumnAfter().run()}
+            >
               {t("addColumn")}
             </Button>
-            <Button type="button" size="sm" variant="outline" onMouseDown={keepSelection} onClick={() => editor.chain().focus().deleteRow().run()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onMouseDown={keepSelection}
+              onClick={() => editor.chain().focus().deleteRow().run()}
+            >
               {t("deleteRow")}
             </Button>
-            <Button type="button" size="sm" variant="outline" onMouseDown={keepSelection} onClick={() => editor.chain().focus().deleteColumn().run()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onMouseDown={keepSelection}
+              onClick={() => editor.chain().focus().deleteColumn().run()}
+            >
               {t("deleteColumn")}
             </Button>
-            <Button type="button" size="sm" variant="outline" onMouseDown={keepSelection} onClick={() => editor.chain().focus().deleteTable().run()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onMouseDown={keepSelection}
+              onClick={() => editor.chain().focus().deleteTable().run()}
+            >
               {t("deleteTable")}
             </Button>
           </div>
         ) : null}
       </div>
-      <div className={cn("overflow-auto px-3 py-4", compact ? "max-h-80" : "max-h-[36rem]")}>
-        <div className={cn("mx-auto bg-background shadow-md", direction === "rtl" ? "font-vazir" : "font-inter")}>
+      <div
+        className={cn(
+          "overflow-auto px-3 py-4",
+          compact ? "max-h-80" : "max-h-[36rem]",
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto bg-background shadow-md",
+            direction === "rtl" ? "font-vazir" : "font-inter",
+          )}
+        >
           <EditorContent editor={editor} />
         </div>
       </div>
@@ -634,7 +809,11 @@ export function RichTextEditor({
           </DialogHeader>
           <div className="space-y-3">
             <Label htmlFor="link-url">{t("url")}</Label>
-            <Input id="link-url" value={linkUrl} onChange={(event) => setLinkUrl(event.target.value)} />
+            <Input
+              id="link-url"
+              value={linkUrl}
+              onChange={(event) => setLinkUrl(event.target.value)}
+            />
             <div className="flex gap-2">
               <Button type="button" onClick={applyLink}>
                 {t("apply")}
@@ -660,12 +839,21 @@ export function RichTextEditor({
           </DialogHeader>
           <div className="space-y-3">
             <Label htmlFor="image-url">{t("url")}</Label>
-            <Input id="image-url" value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} />
+            <Input
+              id="image-url"
+              value={imageUrl}
+              onChange={(event) => setImageUrl(event.target.value)}
+            />
             <Button type="button" onClick={applyImage}>
               {t("apply")}
             </Button>
             <Label htmlFor="image-file">{t("upload")}</Label>
-            <Input id="image-file" type="file" accept="image/*" onChange={(event) => onFile(event.target.files?.[0])} />
+            <Input
+              id="image-file"
+              type="file"
+              accept="image/*"
+              onChange={(event) => onFile(event.target.files?.[0])}
+            />
           </div>
         </DialogContent>
       </Dialog>

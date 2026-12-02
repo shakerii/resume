@@ -103,7 +103,8 @@ function getIdentity() {
 export function getContactAnalyticsIdentity() {
   if (
     navigator.doNotTrack === "1" ||
-    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
+    (navigator as Navigator & { globalPrivacyControl?: boolean })
+      .globalPrivacyControl
   )
     return undefined;
   const { visitorId, session } = getIdentity();
