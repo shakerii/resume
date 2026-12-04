@@ -1,21 +1,3 @@
-### How to post
-
-You need the desktop site, [linkedin.com/feed](https://www.linkedin.com/feed). The phone app hides the line breaks.
-
-1. Click **Start a post** at the top of the feed.
-2. Paste one post from below. Do not add a link, a photo, or a document. A link in the post gets shown to fewer people. A screenshot of the product would show customer numbers.
-3. Look at the first two lines in the box. Those are the only lines people see before **see more**. Each post below already puts the point in those lines. Do not move a greeting above them.
-4. Click **Post**.
-5. Leave it up. A quiet post is normal with about 400 followers. Do not delete it, and do not rewrite it ten times.
-
-When: every two weeks, on a Tuesday or Wednesday, around 12:30 in Tehran. That is about 10:00 in Amsterdam and 9:00 in London, which is when the people you want are opening LinkedIn. Posting late at night in Tehran means they see it the next day, already buried.
-
-Same day, after you post: open the feed and leave a real comment on two or three posts by engineers whose work you actually read. One or two sentences about the thing they said. "Great post" does not count. This is how people end up seeing your name. If someone comments on yours, reply in a sentence or two. That does more than publishing another post.
-
-Do not message people to say you posted. Do not tag Farbonyan. Do not tag strangers. Do not add hashtags. Do not start with "excited to share" or "thrilled to announce".
-
-The six posts are in the order to publish them. The first one is the safest. It is about you, not about a customer's data.
-
 ### Post 1. The month
 
 Publish this first.

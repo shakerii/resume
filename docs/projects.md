@@ -1,8 +1,3 @@
-Github Page
-  - Create
-LinkedIn
-  - Post
-
 Project Duo:
 
 i want to implement a language learning app like duolingo but i have different approach
