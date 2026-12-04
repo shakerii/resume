@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ramtin Shakeri — Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer with 7+ years of experience. I design dynamic reporting and workspace systems that staff can use without waiting on me."
+    />
+    <link rel="canonical" href="https://ramtinshakeri.com/en" />
+    <meta property="og:title" content="Ramtin Shakeri — Software Engineer" />
+    <meta
+      property="og:description"
+      content="I design the core of a reporting or workspace system, and a small team implements it with me."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://ramtinshakeri.com/en" />
+    <meta property="og:image" content="https://ramtinshakeri.com/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #0b1220;
+        --muted: #4b5568;
+        --faint: #64748b;
+        --line: #e6ebf2;
+        --link: #1e40af;
+        --chip: #f1f5f9;
+        --chip-strong: #e8eeff;
+        --chip-strong-text: #1e3a8a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--link);
+        text-underline-offset: 0.15em;
+      }
+
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -3rem;
+        background: var(--fg);
+        color: #fff;
+        padding: 0.4rem 0.7rem;
+        z-index: 2;
+      }
+
+      .skip:focus {
+        top: 0.75rem;
+      }
+
+      .wrap {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.75rem 1.5rem 4.5rem;
+      }
+
+      .rule {
+        height: 3px;
+        width: 2.5rem;
+        background: var(--link);
+        margin: 0 0 1.5rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 2.35rem;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+
+      .role {
+        margin: 0.35rem 0 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+
+      .where {
+        margin: 0.15rem 0 0;
+        color: var(--faint);
+        font-size: 0.95rem;
+      }
+
+      .contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.9rem;
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.92rem;
+      }
+
+      .summary {
+        margin: 1.25rem 0 0;
+        color: var(--muted);
+      }
+
+      nav.page {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.1rem;
+        margin-top: 1.35rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      h2 {
+        margin: 2.75rem 0 0;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+      }
+
+      .job,
+      .project {
+        margin-top: 1.35rem;
+      }
+
+      .job header,
+      .project header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 1rem;
+        align-items: baseline;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        letter-spacing: -0.01em;
+      }
+
+      h3 a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+      }
+
+      .meta {
+        margin: 0.1rem 0 0;
+        color: var(--faint);
+        font-size: 0.86rem;
+      }
+
+      .when {
+        margin: 0;
+        color: var(--faint);
+        font-size: 0.82rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 0.45rem 0 0;
+        padding-left: 1.15rem;
+      }
+
+      li + li {
+        margin-top: 0.25rem;
+      }
+
+      .project p {
+        margin: 0.55rem 0 0;
+      }
+
+      .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.7rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tech li {
+        margin: 0;
+        border: 1px solid var(--line);
+        background: var(--chip);
+        border-radius: 999px;
+        padding: 0.12rem 0.55rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      .more {
+        display: inline-block;
+        margin-top: 0.55rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .groups {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.15rem 2rem;
+        margin-top: 1.1rem;
+      }
+
+      .groups h3 {
+        font-size: 0.92rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.45rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chips li {
+        margin: 0;
+        border-radius: 999px;
+        padding: 0.18rem 0.6rem;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border: 1px solid transparent;
+      }
+
+      .high {
+        background: var(--chip-strong);
+        color: var(--chip-strong-text);
+      }
+
+      .mid {
+        background: var(--chip);
+        color: var(--fg);
+      }
+
+      .low {
+        background: transparent;
+        border-color: var(--line);
+        color: var(--muted);
+      }
+
+      .plain {
+        margin: 0.85rem 0 0;
+      }
+
+      .edu + .edu {
+        margin-top: 0.35rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 640px) {
+        h1 {
+          font-size: 1.9rem;
+        }
+
+        .job header,
+        .project header {
+          grid-template-columns: 1fr;
+        }
+
+        .when {
+          text-align: left;
+          margin-top: 0.15rem;
+        }
+
+        .groups {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        .skip,
+        nav.page {
+          display: none;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        body {
+          font-size: 11pt;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ramtin Shakeri",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:r.shakeri1375@gmail.com",
+        "telephone": "+98-919-084-8501",
+        "url": "https://ramtinshakeri.com/en",
+        "image": "https://ramtinshakeri.com/avatar.jpg",
+        "sameAs": [
+          "https://github.com/shakerii",
+          "https://ramtinshakeri.com"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tehran",
+          "addressCountry": "IR"
+        },
+        "knowsLanguage": ["Persian", "English"],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Amirkabir University of Technology"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <main class="wrap" id="content">
+      <div class="rule" aria-hidden="true"></div>
+      <header>
+        <h1>Ramtin Shakeri</h1>
+        <p class="role">Software Engineer</p>
+        <p class="where">Tehran, Iran</p>
+        <ul class="contacts">
+          <li>
+            <a href="https://ramtinshakeri.com/en">ramtinshakeri.com</a>
+          </li>
+          <li>
+            <a href="mailto:r.shakeri1375@gmail.com">r.shakeri1375@gmail.com</a>
+          </li>
+          <li><a href="tel:+989190848501">+98 919 084 8501</a></li>
+          <li><a href="https://github.com/shakerii">github.com/shakerii</a></li>
+        </ul>
+        <p class="summary">
+          Software engineer with 7+ years of experience. I design dynamic
+          reporting and workspace systems that staff can use without waiting on
+          me. I design the core, and a small team implements it with me. Recent
+          work is a B2B sales workspace, a holding report builder used in real
+          meetings, and an internal assistant that answers only from rules the
+          company defined.
+        </p>
+        <nav class="page" aria-label="On this page">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+        </nav>
+      </header>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+
+        <article class="job">
+          <header>
+            <h3>Farbonyan</h3>
+            <p class="when">Feb 2024 – Present</p>
+            <p class="meta">Full-Stack &amp; AI Developer</p>
+          </header>
+          <ul>
+            <li>
+              Hired to build the FIS sales frontend. I now design the holding's
+              reporting so staff can build reports without an engineer.
+            </li>
+            <li>About 40% frontend, 30% backend, and 30% AI and data.</li>
+            <li>
+              I designed the shared data table, tabbed workspace, and widget
+              dashboard. A frontend developer and a backend developer joined
+              two months ago to build the new report backend with me. I still
+              own the design.
+            </li>
+            <li>
+              SABI, the internal assistant, I designed and built alone. It has
+              not launched.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Interactive 10 (Remote)</h3>
+            <p class="when">Jun 2022 – Feb 2024</p>
+            <p class="meta">Team Lead &amp; Software Engineer</p>
+          </header>
+          <ul>
+            <li>
+              Team lead for a client building a real-estate product. I led two
+              frontend developers, a designer, and a marketing partner, and I
+              owned the software design.
+            </li>
+            <li>
+              Designed the web app, the React Native client, and a collector
+              that saved a listing only when the user asked, from Rightmove,
+              Zoopla, PropertyFinder, Bayut, Dubizzle, and DxbInteract.
+            </li>
+            <li>The product was not launched.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Matap</h3>
+            <p class="when">Apr 2022 – Jun 2022</p>
+            <p class="meta">Team Lead</p>
+          </header>
+          <ul>
+            <li>
+              Led a designer and two frontend developers and implemented the
+              NestJS backend for a clinic booking and prescription pilot.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Freelance</h3>
+            <p class="when">Sep 2020 - Apr 2022</p>
+            <p class="meta">Full-Stack Developer</p>
+          </header>
+          <ul>
+            <li>
+              Built custom web applications for clients with React, Node.js,
+              and PHP/Laravel.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Raymon Co.</h3>
+            <p class="when">Jul 2019 - Sep 2020</p>
+            <p class="meta">Full-Stack Developer</p>
+          </header>
+          <ul>
+            <li>
+              Started a B2B panel for FMCG products as a WooCommerce MVP and a
+              custom plugin.
+            </li>
+            <li>
+              Asked to take the React version, had a month to learn it, and
+              then built the admin panel and the customer ordering panel beside
+              a dedicated backend developer.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Tinext Co.</h3>
+            <p class="when">Jun 2018 - Sep 2018</p>
+            <p class="meta">Software Developer</p>
+          </header>
+          <ul>
+            <li>
+              First job. I was a junior on a Laravel team, working on an
+              order-tracking application.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <header>
+            <h3>Amirkabir IoT Lab</h3>
+            <p class="when">2016 – 2017</p>
+            <p class="meta">Research &amp; Development</p>
+          </header>
+          <ul>
+            <li>
+              Small university research project: a Flask service that logged
+              smart-home events.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/hms"
+                >HMS — Holding Management System</a
+              >
+            </h3>
+          </header>
+          <p>
+            I rebuilt a holding's WebForms dashboard into pivot reports and
+            presentation pages that staff run themselves. Server-side reporting
+            is what my team is building now.
+          </p>
+          <p>
+            HMS was an ASP.NET WebForms application over subsidiary data in
+            MSSQL. I did not build that warehouse. I rewrote the frontend on
+            the same tab workspace, data table, and widget dashboard I had
+            already built for FIS, and I put a new backend in front of the
+            existing stored procedures. Staff pick filters, rows, values, and
+            groups. Aggregations are sum, average, count, minimum, and maximum,
+            and calculated fields are included. The query builder and the pivot
+            are one tool. Meetings run from presentation pages they assemble.
+            Those reports are what the holding uses today. Grouping, filtering,
+            and pagination are moving to the server, with the results cached.
+          </p>
+          <ul class="tech">
+            <li>Next.js</li>
+            <li>tRPC</li>
+            <li>Prisma</li>
+            <li>MSSQL</li>
+            <li>Mustache</li>
+          </ul>
+          <a class="more" href="https://ramtinshakeri.com/en/projects/hms"
+            >Full write-up</a
+          >
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/fis"
+                >FIS — Farbonyan Intelligent Sales</a
+              >
+            </h3>
+          </header>
+          <p>
+            B2B sales workspace for automotive parts. I built the data table,
+            the tabbed workspace, and the dashboard. Buyers shop across vendors
+            and follow a shipment.
+          </p>
+          <p>
+            I was hired to build the frontend. I built the data table, the tab
+            manager, and the widget dashboard from scratch. A buyer shops
+            across about 200 vendors, of which about 20 are active, and follows
+            the shipment. Opening a view is a new tab, so the page they were on
+            stays put. The table runs in the browser, including multi-level
+            grouping and pages of more than 100,000 rows, because the backend
+            could not group dynamically. Server-side grouping is the report
+            backend I am designing on HMS now.
+          </p>
+          <ul class="tech">
+            <li>Next.js</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>TanStack Table</li>
+            <li>TanStack Query</li>
+            <li>shadcn</li>
+            <li>REST</li>
+          </ul>
+          <a class="more" href="https://ramtinshakeri.com/en/projects/fis"
+            >Full write-up</a
+          >
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/sabi"
+                >SABI — Smart Assistant for Business Intelligence</a
+              >
+            </h3>
+          </header>
+          <p>
+            An internal assistant I designed and built alone. It answers from
+            the company's own definitions, in chat, with charts and tables. It
+            has not launched.
+          </p>
+          <p>
+            A person asks in chat and gets text, audio, a table, or a chart,
+            then a written explanation. The company's CEO wrote the definitions.
+            The model is not allowed to invent a business rule, and it does not
+            write SQL. The version I still want fills in a pivot the report
+            builder already understands. It was working in development. The
+            business paused it before anyone needed a model making decisions.
+          </p>
+          <ul class="tech">
+            <li>LangChain</li>
+            <li>LangGraph</li>
+            <li>Next.js</li>
+            <li>tRPC</li>
+            <li>FastAPI</li>
+            <li>Redis</li>
+          </ul>
+          <a class="more" href="https://ramtinshakeri.com/en/projects/sabi"
+            >Full write-up</a
+          >
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/smart-catalog"
+                >Smart Catalog Builder</a
+              >
+            </h3>
+          </header>
+          <p>
+            A drag-and-drop catalog studio I built alone for a team of
+            designers. Actions, animation, and PDF export were finished. It was
+            not launched.
+          </p>
+          <p>
+            A designer uploads images, places them on a page, and sets shadow
+            and enter and exit animation. An action can open another component,
+            play or pause a video, run another component's animation, open
+            another page of the catalog, or go to an external URL. The shared
+            link renders in an iframe on the customer's site. The company
+            decided not to launch it.
+          </p>
+          <ul class="tech">
+            <li>Next.js</li>
+            <li>tRPC</li>
+            <li>DND-kit</li>
+            <li>Tailwind CSS</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <a
+            class="more"
+            href="https://ramtinshakeri.com/en/projects/smart-catalog"
+            >Full write-up</a
+          >
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/real-estate-data"
+                >Real Estate Data Platform</a
+              >
+            </h3>
+          </header>
+          <p>
+            A listing workspace I designed for a client. People saved a
+            property they were already viewing, on the web or from a phone. It
+            was not launched.
+          </p>
+          <p>
+            A listing was captured only when the user asked, from Rightmove,
+            Zoopla, PropertyFinder, Bayut, Dubizzle, and DxbInteract. On the
+            web, a Plasmo extension adds a save button. On a phone, a webview
+            injects a script and posts the HTML to the backend. A Python worker
+            extracts the fields. I led two frontend developers, a designer, and
+            a marketing partner, and I owned the software design.
+          </p>
+          <ul class="tech">
+            <li>Next.js</li>
+            <li>tRPC</li>
+            <li>Prisma</li>
+            <li>PlanetScale</li>
+            <li>React Native</li>
+            <li>next-auth</li>
+            <li>Python</li>
+            <li>AutoScraper</li>
+          </ul>
+          <a
+            class="more"
+            href="https://ramtinshakeri.com/en/projects/real-estate-data"
+            >Full write-up</a
+          >
+        </article>
+
+        <article class="project">
+          <header>
+            <h3>
+              <a href="https://ramtinshakeri.com/en/projects/arena">Arena</a>
+            </h3>
+          </header>
+          <p>
+            A weekend side project. I design a game-routing system and set the
+            team's priorities. Routing and the application are running. Players
+            are not on it yet.
+          </p>
+          <p>
+            It routes a player's game traffic to cut latency. I design the
+            software and set priorities for one backend developer and one
+            frontend developer. I am not the person writing the router code.
+            Before a connection, policy says whether the game is active,
+            whether the user is active, and whether that user may play, speak,
+            or use chat. The routers run on Go. Logs go to MongoDB through a
+            FastAPI service.
+          </p>
+          <ul class="tech">
+            <li>Go</li>
+            <li>FastAPI</li>
+            <li>MongoDB</li>
+          </ul>
+          <a class="more" href="https://ramtinshakeri.com/en/projects/arena"
+            >Full write-up</a
+          >
+        </article>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div class="groups">
+          <div>
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li class="high" title="10/10">TypeScript</li>
+              <li class="mid" title="8/10">Python</li>
+              <li class="low" title="6/10">PHP</li>
+              <li class="low" title="5/10">Go</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Frameworks</h3>
+            <ul class="chips">
+              <li class="high" title="10/10">Next.js</li>
+              <li class="high" title="10/10">React</li>
+              <li class="mid" title="8/10">FastAPI</li>
+              <li class="low" title="6/10">NestJS</li>
+              <li class="low" title="5/10">Laravel</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Libraries</h3>
+            <ul class="chips">
+              <li class="high" title="10/10">tRPC</li>
+              <li class="high" title="10/10">React Table</li>
+              <li class="high" title="10/10">React Query</li>
+              <li class="high" title="10/10">Pydantic</li>
+              <li class="mid" title="8/10">LangChain</li>
+              <li class="mid" title="8/10">LangGraph</li>
+              <li class="mid" title="7/10">DND-kit</li>
+              <li class="mid" title="7/10">Turborepo</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Databases</h3>
+            <ul class="chips">
+              <li class="high" title="10/10">Prisma</li>
+              <li class="mid" title="8/10">PostgreSQL</li>
+              <li class="mid" title="8/10">MySQL</li>
+              <li class="mid" title="8/10">MSSQL</li>
+              <li class="mid" title="7/10">MongoDB</li>
+              <li class="mid" title="7/10">Redis</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul class="chips">
+              <li class="mid" title="8/10">Docker</li>
+              <li class="low" title="6/10">RabbitMQ</li>
+            </ul>
+          </div>
+          <div>
+            <h3>OS</h3>
+            <ul class="chips">
+              <li class="mid" title="8/10">Linux (Ubuntu)</li>
+              <li class="mid" title="7/10">Windows</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <p class="plain edu">
+          <strong>B.Sc. Computer Engineering (Software)</strong>, Amirkabir
+          University of Technology
+        </p>
+        <p class="plain edu">
+          <strong>Math-Physics Diploma</strong>, Allame Helli 1 (Sampad)
+        </p>
+      </section>
+
+      <section id="languages" aria-labelledby="languages-title">
+        <h2 id="languages-title">Languages</h2>
+        <p class="plain">Persian (Native), English (Fluent)</p>
+      </section>
+
+      <footer>
+        <p>
+          Longer project pages, in English and Persian, are on
+          <a href="https://ramtinshakeri.com/en">ramtinshakeri.com</a>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
