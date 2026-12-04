@@ -1,93 +1,14 @@
-### Post 1. The month
+1. How to know when someone is really checking their ai generated code? how do you know they would stay productive if there is no internet connection?
+2. We came up with tab base website, What are other ways to give user data comparing (among multiple reports) or keep their forms open while they are completing other forms?
+3. Data gathering or distributed system? We are gathering data by night but data is not fresh, what do we need to do?
+4. Handling multi-client dynamic report builder? How do you give them support? How do you suggest their work to other clients? Is it ethical or not?
+5. Frontend data-table trade offs (maybe every component)
+6. AI report builder
 
-Publish this first.
-
-```
-I asked for a month to learn React.
-
-The product was a B2B panel for everyday goods. The first version was a WooCommerce site plus a custom plugin. The company then wanted a React developer. I asked them to let me be that person.
-
-I had one month.
-
-After that I built the admin panel and the panel where customers placed orders, next to a backend developer who owned the API.
-
-I still work this way. If the product needs a skill I do not have yet, I would rather take a month and learn it than wait for a job title that already matches me.
-```
-
-### Post 2. Tabs
-
-```
-A salesperson was halfway through an order, and the screen threw that order away.
-
-The form had a dropdown. The record they needed was not in it. Adding that record meant opening another page. The order they had started was gone when they came back.
-
-They also wanted a report open beside a list, or two reports open together, so they could compare.
-
-I stopped treating every view as a new route. Opening something became a new tab, with its own data, and the page they were on stayed where they left it. What they are allowed to open still follows their access.
-
-That is the workspace the sales team uses now. A buyer shops across vendors in one place, about 200 vendors of which about 20 are active, and follows the shipment.
-
-If someone has to abandon unfinished work to do the next small thing, the navigation is wrong.
-```
-
-### Post 3. Meetings
-
-```
-The reports for this holding lived in Excel.
-
-Someone would export the numbers, paste them into a sheet, and rebuild the same charts before a meeting. One client had tried to set up Qlik and stopped before it replaced that.
-
-People can now pick the filters, the rows, the values, and the groups, and get the chart without asking an engineer. Calculated fields are included. One report I handed them is monthly sales by customer and product. They filter it and chart it themselves. I do not rebuild it for the next meeting.
-
-Those reports also sit on a page they assemble themselves. The meetings run from those pages.
-
-I did not build the database underneath. I inherited an old WebForms app, replaced the screens, and kept the existing procedures so nothing people already relied on disappeared. The part worth talking about is the pivot and the query builder. They are one tool.
-```
-
-### Post 4. The table
-
-```
-One page had to hold more than 100,000 rows.
-
-People needed search, grouping, pinned columns, export to Excel and PDF, and on a few screens they needed to edit a cell in place. The backend could not group those rows dynamically. Waiting for that would have meant no screen.
-
-So the table runs in the browser. The rows are virtualized, and the grouping happens on the client. That was the tradeoff. The screen shipped. The heavy work sits on the user's machine.
-
-I am now moving grouping, filtering, and pagination to the server, and caching the result. A frontend developer and a backend developer are building that with me. I still own the design.
-
-Ship the version the backend can actually support. Then replace it on purpose.
-```
-
-### Post 5. The assistant
-
-```
 I was asked to build a report builder with AI. I designed it and built it myself.
 
-Left alone, the model invented answers. It did not know what profit meant for this company, or how this company calculates it. We did not let it decide that. The CEO, an accounting professor, wrote the definitions down. The assistant is only allowed to use those.
+Left alone, the model invented answers. For example it did not know what profit meant for this company, or how this company calculates it. We did not let it decide that. We asked an accounting professor to write the definitions down. The assistant is only allowed to use those.
 
-I also would not let it write SQL. A check on the query text is not control. A user who argues well enough can talk a weak model into opening rows it should not open. That path never ran for employees. The version I still want fills in a pivot the report builder already understands, instead of handing the database a sentence.
+I also would not let it write SQL. A check on the query text is not control. A user who argues well enough can talk a weak model into opening rows it should not open. That path never ran for employees. The version we are working on fills in a report builder config that already understands, instead of handing the database a sentence. That way in chat we can keep the thread, return a table or a chart, and write an explanation of what it showed. We are still working on it.
 
-In chat it can keep the thread, return a table or a chart, and write an explanation of what it showed. It has not launched. The business paused it before anyone needed a model making decisions.
-
-The part I would defend is the limit, not a demo.
-```
-
-### Post 6. What you design
-
-Publish this last. It only makes sense after the five stories above are already on your profile.
-
-```
-The work I want to be hired for is not a list of frameworks.
-
-I design the core of a system so someone who is not me can run it. Then I hand the writing to other developers.
-
-Three versions of that, all from the same job:
-
-A sales workspace where a buyer shops across vendors and follows a shipment, without losing the form they already started.
-
-A report builder where staff pick the rows and the numbers and walk into a meeting with the page already assembled.
-
-An assistant that is only allowed to answer from rules the company wrote down.
-
-I design that core. A small team implements it with me.
-```
+7. Hire me post?
