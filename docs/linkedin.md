@@ -1,153 +1,111 @@
-# LinkedIn
+### How to post
 
-Profile: https://linkedin.com/in/ramtin-shakeri-b68893123
+You need the desktop site, [linkedin.com/feed](https://www.linkedin.com/feed). The phone app hides the line breaks.
 
-Do these in order. Change the titles and the education entry before you publish a post. Do not feature ramtinshakeri.com until the new copy is on the server. The live site still has the old text.
+1. Click **Start a post** at the top of the feed.
+2. Paste one post from below. Do not add a link, a photo, or a document. A link in the post gets shown to fewer people. A screenshot of the product would show customer numbers.
+3. Look at the first two lines in the box. Those are the only lines people see before **see more**. Each post below already puts the point in those lines. Do not move a greeting above them.
+4. Click **Post**.
+5. Leave it up. A quiet post is normal with about 400 followers. Do not delete it, and do not rewrite it ten times.
 
-Dates already on LinkedIn are more precise than the site. Keep them if they are the real months. The site rounds Farbonyan to February 2024, Interactive 10 through February 2024, and Matap from March 2022. LinkedIn has January 2024, December 2023, and April 2022. Use one timeline in both places.
+When: every two weeks, on a Tuesday or Wednesday, around 12:30 in Tehran. That is about 10:00 in Amsterdam and 9:00 in London, which is when the people you want are opening LinkedIn. Posting late at night in Tehran means they see it the next day, already buried.
 
----
+Same day, after you post: open the feed and leave a real comment on two or three posts by engineers whose work you actually read. One or two sentences about the thing they said. "Great post" does not count. This is how people end up seeing your name. If someone comments on yours, reply in a sentence or two. That does more than publishing another post.
 
-## 1. Open to Work
+Do not message people to say you posted. Do not tag Farbonyan. Do not tag strangers. Do not add hashtags. Do not start with "excited to share" or "thrilled to announce".
 
-Turn this on for recruiters only. Leave the public green banner off.
+The six posts are in the order to publish them. The first one is the safest. It is about you, not about a customer's data.
 
-- Job titles: Software Engineer, Full Stack Engineer
-- Locations: Netherlands, Spain, Poland, United Kingdom, and remote
-- Leave CTO off the list
+### Post 1. The month
 
-## 2. Headline
-
-```
-Software Engineer · I design reporting and workspace systems staff can run without me · Open to relocation
-```
-
-## 3. About
+Publish this first.
 
 ```
-I design reporting and workspace systems that staff can run without waiting on an engineer. I design the core. A small team implements it with me.
+I asked for a month to learn React.
 
-I am based in Tehran and open to relocation. The Netherlands, Spain, Poland, and the UK are the places I am looking. Remote roles that can lead to relocation are welcome.
+The product was a B2B panel for everyday goods. The first version was a WooCommerce site plus a custom plugin. The company then wanted a React developer. I asked them to let me be that person.
 
-At Farbonyan I shipped a B2B sales workspace for automotive parts, and a holding report builder that people use in real meetings. I also built an internal assistant that answers only from rules the company wrote down. It has not launched.
+I had one month.
 
-Before that I led a small team on a real-estate product. It was designed and not launched. Earlier, I asked for a month to learn React when a B2B panel had to leave WordPress, and then I built it.
+After that I built the admin panel and the panel where customers placed orders, next to a backend developer who owned the API.
 
-Website: https://ramtinshakeri.com
+I still work this way. If the product needs a skill I do not have yet, I would rather take a month and learn it than wait for a job title that already matches me.
 ```
 
-## 4. Farbonyan
-
-Title: Full-Stack & AI Developer. Keep the start month already on the profile.
+### Post 2. Tabs
 
 ```
-Hired to build the FIS sales frontend. I now design the holding's reporting so staff can build reports without an engineer.
+A salesperson was halfway through an order, and the screen threw that order away.
 
-The work is about 40% frontend, 30% backend, and 30% AI and data.
+The form had a dropdown. The record they needed was not in it. Adding that record meant opening another page. The order they had started was gone when they came back.
 
-I designed the shared data table, the tabbed workspace, and the widget dashboard. The sales product and the holding system both use them. A frontend developer and a backend developer now implement the new report backend with me. I still own the design.
+They also wanted a report open beside a list, or two reports open together, so they could compare.
 
-Staff used to build these reports in Excel. They now build pivot reports themselves, including calculated fields, and they run meetings from presentation pages made of those reports.
+I stopped treating every view as a new route. Opening something became a new tab, with its own data, and the page they were on stayed where they left it. What they are allowed to open still follows their access.
 
-SABI, the internal assistant, I designed and built alone. It answers from definitions the company wrote down. It has not launched.
+That is the workspace the sales team uses now. A buyer shops across vendors in one place, about 200 vendors of which about 20 are active, and follows the shipment.
+
+If someone has to abandon unfinished work to do the next small thing, the navigation is wrong.
 ```
 
-## 5. Interactive 10
-
-Title: Team Lead & Software Engineer. Remove CTO.
+### Post 3. Meetings
 
 ```
-Team lead for a client building a real-estate product. I led two frontend developers, a designer, and a marketing partner, and I owned the software design.
+The reports for this holding lived in Excel.
 
-I designed the web app, the React Native client, and a collector that saved a listing only when the user asked, from Rightmove, Zoopla, PropertyFinder, Bayut, Dubizzle, and DxbInteract. A phone has no extension, so the mobile app saved the page through a webview.
+Someone would export the numbers, paste them into a sheet, and rebuild the same charts before a meeting. One client had tried to set up Qlik and stopped before it replaced that.
 
-The product was not launched.
+People can now pick the filters, the rows, the values, and the groups, and get the chart without asking an engineer. Calculated fields are included. One report I handed them is monthly sales by customer and product. They filter it and chart it themselves. I do not rebuild it for the next meeting.
+
+Those reports also sit on a page they assemble themselves. The meetings run from those pages.
+
+I did not build the database underneath. I inherited an old WebForms app, replaced the screens, and kept the existing procedures so nothing people already relied on disappeared. The part worth talking about is the pivot and the query builder. They are one tool.
 ```
-
-## 6. Matap
-
-Title: Team Lead. Remove CTO.
-
-```
-Led a designer and two frontend developers and implemented the NestJS backend for a clinic booking and prescription pilot.
-```
-
-## 7. Freelance
-
-Add this role so the gap after Raymon is covered. 2020–2022. Title: Full-Stack Developer.
-
-```
-Built custom web applications for clients with React, Node.js, and PHP/Laravel.
-```
-
-## 8. Raymon Group
-
-Keep the dates. Title can stay Full-Stack Developer.
-
-```
-Started a B2B panel for FMCG products as a WooCommerce MVP and a custom plugin.
-
-Asked to take the React version, had a month to learn it, and then built the admin panel and the customer ordering panel beside a dedicated backend developer.
-```
-
-## 9. Tinext
-
-Keep the dates.
-
-```
-First job. I was a junior on a Laravel team, working on an order-tracking application.
-```
-
-## 10. Education
-
-Replace the IoT degree. It was a small lab project, not the degree.
-
-- Degree: B.Sc. Computer Engineering (Software)
-- School: Amirkabir University of Technology
-- Add the real start and end years
-
-Leave the diploma off LinkedIn.
-
-## 11. Skills
-
-Pin these, in this order:
-
-1. TypeScript
-2. Next.js
-3. React
-4. tRPC
-5. Python
-
-Leave Docker out of the top row.
-
-## 12. Featured link
-
-After the new copy is on ramtinshakeri.com, feature that URL. Skip this step until then.
-
-## 13. Posts
-
-One post every two weeks, in English, one story each. Do not post that you updated your profile. Skip Arena, the catalog, Matap, and devops.
-
-### Post 1. Tabs
-
-People kept leaving a form to add a missing dropdown record, and they wanted two reports open at once. A new view became a tab, so the page they were on stayed put. That workspace is still what the sales team uses.
-
-### Post 2. Meetings
-
-Reports lived in Excel. One client had tried Qlik and stopped. Staff now build a pivot themselves, and their meetings run from pages they assembled. The report to name is monthly sales by customer and product. Do not name the customer.
-
-### Post 3. The assistant
-
-I was asked to build a report builder with AI. The model invented what profit meant. The CEO, an accounting professor, wrote the definitions down, and the assistant was only allowed to use those. It was also not allowed to write SQL. A user who argues well enough can push a weak model toward rows it should not open. The product has not launched. The limit is the point.
 
 ### Post 4. The table
 
-More than 100,000 rows, grouping, and export run in the browser because the backend could not group dynamically. That was the tradeoff. The work now is moving grouping, filtering, and pagination to the server and caching the result.
+```
+One page had to hold more than 100,000 rows.
 
-### Post 5. The month
+People needed search, grouping, pinned columns, export to Excel and PDF, and on a few screens they needed to edit a cell in place. The backend could not group those rows dynamically. Waiting for that would have meant no screen.
 
-A B2B panel was a WooCommerce MVP. I asked to take the React rewrite, had a month to learn it, and then built the admin and the customer panel. Use this one first if you want a lighter start.
+So the table runs in the browser. The rows are virtualized, and the grouping happens on the client. That was the tradeoff. The screen shipped. The heavy work sits on the user's machine.
+
+I am now moving grouping, filtering, and pagination to the server, and caching the result. A frontend developer and a backend developer are building that with me. I still own the design.
+
+Ship the version the backend can actually support. Then replace it on purpose.
+```
+
+### Post 5. The assistant
+
+```
+I was asked to build a report builder with AI. I designed it and built it myself.
+
+Left alone, the model invented answers. It did not know what profit meant for this company, or how this company calculates it. We did not let it decide that. The CEO, an accounting professor, wrote the definitions down. The assistant is only allowed to use those.
+
+I also would not let it write SQL. A check on the query text is not control. A user who argues well enough can talk a weak model into opening rows it should not open. That path never ran for employees. The version I still want fills in a pivot the report builder already understands, instead of handing the database a sentence.
+
+In chat it can keep the thread, return a table or a chart, and write an explanation of what it showed. It has not launched. The business paused it before anyone needed a model making decisions.
+
+The part I would defend is the limit, not a demo.
+```
 
 ### Post 6. What you design
 
-You design the core so someone else can run it, and you hand the writing to the team. FIS, the holding reports, and the assistant are three examples of that, not three different careers.
+Publish this last. It only makes sense after the five stories above are already on your profile.
+
+```
+The work I want to be hired for is not a list of frameworks.
+
+I design the core of a system so someone who is not me can run it. Then I hand the writing to other developers.
+
+Three versions of that, all from the same job:
+
+A sales workspace where a buyer shops across vendors and follows a shipment, without losing the form they already started.
+
+A report builder where staff pick the rows and the numbers and walk into a meeting with the page already assembled.
+
+An assistant that is only allowed to answer from rules the company wrote down.
+
+I design that core. A small team implements it with me.
+```

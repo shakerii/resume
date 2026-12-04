@@ -13,4 +13,3 @@ docs
 deploy.sh
 *.pem
 *.tsbuildinfo
-backups
