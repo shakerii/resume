@@ -87,7 +87,7 @@ I was hired to build the frontend. I built the data table, the tab manager, and 
 
 An internal assistant I designed and built alone. It answers from the company's own definitions, in chat, with charts and tables. It has not launched.
 
-A person asks in chat and gets text, audio, a table, or a chart, then a written explanation. The company's CEO wrote the definitions. The model is not allowed to invent a business rule, and it does not write SQL. The version I still want fills in a pivot the report builder already understands. It was working in development. The business paused it before anyone needed a model making decisions.
+A person asks in chat and gets text, audio, a table, or a chart, then a written explanation. The company's CEO (an accounting professor) wrote the definitions. The model is not allowed to invent a business rule, and it does not write SQL. The version I still want fills in a pivot the report builder already understands. It was working in development. The business paused it before anyone needed a model making decisions.
 
 **Tech:** LangChain, LangGraph, Next.js, tRPC, FastAPI, Redis
 

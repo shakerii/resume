@@ -63,9 +63,9 @@ I built the grouping in the browser, including pages of more than 100,000 rows, 
 
 Use SABI for that, and keep the table story for the technical round.
 
-I was asked for an assistant that answers business questions. Left alone, the model invented answers. It did not know what profit meant for this company. I would not let it decide that, and I would not let it write SQL. A check on the query text is not control. Someone who argues well enough can talk a weak model into opening rows it should not open. The CEO wrote the definitions. The assistant is only allowed to use those. It was working in development. The business paused it before anyone needed a model making decisions.
+I was asked for an assistant that answers business questions. Left alone, the model invented answers. It did not know what profit meant for this company. I would not let it decide that, and I would not let it write SQL. A check on the query text is not control. Someone who argues well enough can talk a weak model into opening rows it should not open. The CEO (an accounting professor) wrote the definitions. The assistant is only allowed to use those. It was working in development. The business paused it before anyone needed a model making decisions.
 
-If an accounting professor drafted the definitions and the CEO approved them, say both in one clause. The public resume says the CEO wrote them. Use one version in the room and on the site.
+The CEO and the accounting professor are the same person. Say CEO (an accounting professor), in the room and on the site.
 
 ---
 
@@ -97,7 +97,7 @@ Drop the word genius. The decision is the story.
 
 I was asked to build a report assistant. I designed it and built it alone.
 
-Left alone, the model invented answers. It did not know how this company calculates profit. We did not let it decide that. The CEO wrote the definitions down. The assistant is only allowed to use those.
+Left alone, the model invented answers. It did not know how this company calculates profit. We did not let it decide that. The CEO (an accounting professor) wrote the definitions down. The assistant is only allowed to use those.
 
 I also would not let it write SQL. The version I built fills in a pivot the report builder already understands, instead of handing the database a sentence. In chat you keep the thread, get a table or a chart, and get a written explanation of what it showed. A person can also get audio.
 
